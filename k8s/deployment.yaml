@@ -1,0 +1,48 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: production-ml-api
+
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: production-ml-api
+
+  template:
+    metadata:
+      labels:
+        app: production-ml-api
+
+    spec:
+      containers:
+        - name: ml-api
+
+          image: ghcr.io/onehungrybird/production-mlops:sha-839bf6c
+
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 8000
+
+          env:
+            - name: MODEL_NAME
+              value: "iris-classifier"
+
+            - name: MODEL_VERSION
+              value: "1"
+
+            - name: MODEL_PATH
+              value: "/app/model_artifact/artifacts"
+
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
