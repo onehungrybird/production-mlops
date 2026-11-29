@@ -22,7 +22,7 @@ spec:
       containers:
         - name: ml-api
 
-          image: ghcr.io/onehungrybird/production-mlops:latest
+          image: ghcr.io/onehungrybird/production-mlops:model-v2-57a21d7737b879937880c69dc4c672bbf94775af
 
           imagePullPolicy: Always
 
@@ -34,10 +34,10 @@ spec:
               value: "iris-classifier"
 
             - name: MODEL_VERSION
-              value: "1"
+              value: "3"
 
             - name: MODEL_PATH
-              value: "/app/model_artifact/artifacts"
+              value: "/app/model_artifact_v2/artifacts"
 
           readinessProbe:
             httpGet:

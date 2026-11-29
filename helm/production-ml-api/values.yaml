@@ -1,0 +1,46 @@
+replicaCount: 3
+
+image:
+  repository: ghcr.io/onehungrybird/production-mlops
+  tag: model-v2-57a21d7737b879937880c69dc4c672bbf94775af
+  pullPolicy: Always
+
+model:
+  name: iris-classifier
+  version: "3"
+  path: /app/model_artifact_v2/artifacts
+
+service:
+  type: ClusterIP
+  port: 8000
+  targetPort: 8000
+
+rollout:
+  revisionHistoryLimit: 3
+  canary:
+    steps:
+      - setWeight: 20
+      - pause:
+          duration: 30s
+      - setWeight: 50
+      - pause:
+          duration: 30s
+      - setWeight: 100
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+probes:
+  readiness:
+    path: /health
+    initialDelaySeconds: 5
+    periodSeconds: 10
+  liveness:
+    path: /health
+    initialDelaySeconds: 15
+    periodSeconds: 20
