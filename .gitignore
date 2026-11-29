@@ -6,6 +6,8 @@ __pycache__/
 # Virtual environments
 .venv/
 venv/
+venv311/
+env/
 
 # Testing and coverage
 .pytest_cache/
