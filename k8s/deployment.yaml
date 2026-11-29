@@ -21,7 +21,7 @@ spec:
       containers:
         - name: ml-api
 
-          image: ghcr.io/onehungrybird/production-mlops:sha-839bf6c
+          image: ghcr.io/onehungrybird/production-mlops:latest
 
           imagePullPolicy: Always
 
@@ -46,3 +46,17 @@ spec:
             limits:
               cpu: "500m"
               memory: "512Mi"
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 20

@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: production-ml-api-canary
+
+spec:
+  type: ClusterIP
+
+  selector:
+    app: production-ml-api-canary
+
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000
+      protocol: TCP

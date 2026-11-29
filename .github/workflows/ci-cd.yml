@@ -89,3 +89,14 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+
+      - name: Build and push Model V2 image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.v2
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:model-v2
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:model-v2-${{ github.sha }}

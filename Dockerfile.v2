@@ -1,0 +1,26 @@
+
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install dependencies
+COPY requirements.txt .
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy application code
+COPY app/ ./app/
+
+# Copy Model V2 artifact only
+COPY model_artifact_v2/ ./model_artifact_v2/
+
+# Model configuration
+ENV MODEL_NAME=iris-classifier
+ENV MODEL_VERSION=3
+ENV MODEL_PATH=/app/model_artifact_v2/artifacts
+
+ENV PYTHONUNBUFFERED=1
+
+EXPOSE 8000
+
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
